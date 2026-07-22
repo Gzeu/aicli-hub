@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "aicli-hub"
+version = "1.0.0"
+description = "Universal AI CLI Hub - install, manage and orchestrate all major AI coding agents"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "George Pricop", email = "" }]
+requires-python = ">=3.10"
+keywords = ["ai", "cli", "coding-agent", "llm", "claude", "openai", "gemini", "aider", "opencode"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Environment :: Console",
+    "Topic :: Software Development",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "click>=8.1",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov",
+    "ruff",
+    "mypy",
+]
+
+[project.urls]
+Homepage = "https://github.com/Gzeu/aicli-hub"
+Repository = "https://github.com/Gzeu/aicli-hub"
+Issues = "https://github.com/Gzeu/aicli-hub/issues"
+
+[project.scripts]
+aicli = "aicli_hub.cli:main"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
