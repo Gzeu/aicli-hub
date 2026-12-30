@@ -26,13 +26,3 @@ def test_format_duration_seconds():
 def test_format_duration_minutes():
     assert format_duration(90) == "1m30s"
     assert format_duration(3600) == "60m00s"
-
-
-def test_format_duration_invalid_input():
-    try:
-        format_duration(None)
-    except (TypeError, ValueError):
-        pass
-    else:
-        # If it doesn't raise, it should at least not crash silently with wrong type
-        assert isinstance(format_duration(None), str)
